@@ -1,0 +1,199 @@
+{
+  "$defs": {
+    "Animation": {
+      "description": "Represents an animation action.",
+      "properties": {
+        "type": {
+          "enum": [
+            "move",
+            "scale",
+            "rotate",
+            "fade_in",
+            "fade_out",
+            "color_change",
+            "write"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "duration": {
+          "default": 1.0,
+          "title": "Duration",
+          "type": "number"
+        },
+        "end_position": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Position"
+        },
+        "scale_factor": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scale Factor"
+        },
+        "angle": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Angle"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        }
+      },
+      "required": [
+        "type",
+        "target"
+      ],
+      "title": "Animation",
+      "type": "object"
+    },
+    "AnimationObject": {
+      "description": "Represents a Manim object (shape, text, etc.).",
+      "properties": {
+        "type": {
+          "enum": [
+            "circle",
+            "square",
+            "rectangle",
+            "text",
+            "arrow"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "color": {
+          "default": "white",
+          "title": "Color",
+          "type": "string"
+        },
+        "position": {
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Position",
+          "type": "array"
+        },
+        "scale": {
+          "default": 1.0,
+          "title": "Scale",
+          "type": "number"
+        },
+        "text_content": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text Content"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "AnimationObject",
+      "type": "object"
+    }
+  },
+  "description": "Complete animation scene specification.",
+  "properties": {
+    "objects": {
+      "items": {
+        "$ref": "#/$defs/AnimationObject"
+      },
+      "title": "Objects",
+      "type": "array"
+    },
+    "animations": {
+      "items": {
+        "$ref": "#/$defs/Animation"
+      },
+      "title": "Animations",
+      "type": "array"
+    },
+    "duration": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Duration"
+    },
+    "background_color": {
+      "default": "black",
+      "title": "Background Color",
+      "type": "string"
+    }
+  },
+  "title": "AnimationScene",
+  "type": "object"
+}

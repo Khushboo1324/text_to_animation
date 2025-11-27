@@ -1,0 +1,18 @@
+# Dockerfile for Manim rendering environment
+FROM manimcommunity/manim:stable
+
+# Set working directory
+WORKDIR /app
+
+# Install additional Python dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy project files
+COPY . .
+
+# Expose port for FastAPI
+EXPOSE 8000
+
+# Default command
+CMD ["uvicorn", "src.api:app", "--host", "0.0.0.0", "--port", "8000"]

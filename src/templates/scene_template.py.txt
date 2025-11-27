@@ -1,0 +1,15 @@
+from manim import *
+
+class GeneratedScene(Scene):
+    def construct(self):
+        # Set background
+        self.camera.background_color = {background_color}
+        
+        # Create objects
+{objects_code}
+        
+        # Run animations
+{animations_code}
+        
+        # Wait at end
+        self.wait()
